@@ -13,11 +13,19 @@ Game phát hành 2021–2025; mục tiêu 2.000 AppID duy nhất, 400 game mỗi
 ## Cài đặt và chạy
 Chạy `python -m pip install -r requirements.txt` trong Terminal. Mở `notebooks/01_thu_thap.ipynb`. Chạy từ đầu để tái lập checkpoint; chạy riêng mục 12 để khôi phục checkpoint có sẵn.
 
-## Tiến độ
-- [x] Khởi tạo Git và GitHub
-- [x] Tải và khảo sát CSV
-- [x] Lọc sơ bộ và lưu checkpoint
-- [ ] Xác nhận đọc lại checkpoint
-- [ ] Lấy mẫu 2.000 game
-- [ ] Thu thập API, làm sạch và ghép bảng
-- [ ] EDA, học máy và báo cáo
+## Tiến độ dự án
+
+- [x] Khởi tạo workspace và GitHub
+- [x] Thu thập dữ liệu Steam 2026
+- [x] Khảo sát cấu trúc và chất lượng dữ liệu
+- [x] Lọc game phát hành từ 2021–2025
+- [x] Lưu dữ liệu trung gian bằng Parquet
+- [x] Xử lý dữ liệu nguồn thứ nhất
+- [x] Tạo các biến phục vụ phân tích
+- [x] Lấy mẫu 2.000 game
+- [x] Kiểm định và xuất bộ dữ liệu mẫu
+- [ ] Thu thập nguồn dữ liệu thứ hai
+- [ ] Ghép hai nguồn dữ liệu
+- [ ] Phân tích và trực quan hóa
+- [ ] Xây dựng mô hình Machine Learning
+- [ ] Hoàn thiện báo cáo
