@@ -1,63 +1,21 @@
+# Nhật ký làm việc – Nhóm 2
 
-# PROJECT WORK LOG
-## Steam Games Popularity Analysis 2026
+## 08/12/2026 – Khởi tạo và khảo sát dữ liệu
+- Tạo project PyCharm, thiết lập Git, GitHub và môi trường Python.
+- Tải CSV, tạo notebook 01, khảo sát tên cột, kiểu dữ liệu, giá trị thiếu và AppID trùng.
+- Ghi nhận 46 cột gốc; không có AppID trùng hoặc thiếu theo kết quả khảo sát.
 
-**Course:** Data Structures and Databases  
-**University:** University of Economics Ho Chi Minh City  
-**Group:** Group 2
+## 10/12/2026 – Lọc sơ bộ và lưu checkpoint
+- Kiểm tra phạm vi 2021–2025 và loại tên khớp Playtest/Demo.
+- Khảo sát tổ hợp thể loại mục tiêu.
+- Kết quả trên notebook hiện tại: 154.221 dòng × 19 cột được đọc; 62.135 dòng × 25 cột đủ điều kiện sơ bộ.
+- Lưu df_raw.parquet (11,77 MiB) và eligible_games.parquet (5,55 MiB), theo số hiển thị trên notebook.
+- Vấn đề: biến mất khi tắt kernel; trình xem Parquet của PyCharm chưa hoạt động như mong muốn.
+- Tiếp theo: Việt hóa tài liệu, kiểm tra đọc lại Parquet bằng Pandas, thống nhất cách lấy mẫu.
 
----
-
-## 2026-12-08 – Project Initialization
-
-**Tasks completed:**
-- Created a new PyCharm project.
-- Configured Python virtual environment.
-- Initialized Git repository.
-- Created project folder structure.
-- Prepared `.gitignore`.
-- Created `README.md`.
-- Prepared `requirements.txt`.
-- Created a private GitHub repository.
-- Successfully pushed the initial project to GitHub.
-- Downloaded the original Steam dataset from Hugging Face.
-
-**Current status:**
-- GitHub repository is operational.
-- Original CSV dataset has been downloaded.
-- Dataset has not yet been inspected or processed.
-
-**Next tasks:**
-- Move `games.csv` into `data/raw/`.
-- Create the first Jupyter Notebook.
-- Inspect the original dataset.
-- Check column names and data types.
-- Filter games released between 2021 and 2025.
-- Select 400 games per genre.
-
-**Issues encountered:**
-- Git was initially not recognized by Windows.
-- Resolved by installing Git for Windows.
-
----
-
-## Future Work Log
-
-### Date: [YYYY-MM-DD]
-
-**Member:** [Name]
-
-**Tasks completed:**
-- 
-
-**Files modified:**
-- 
-
-**Results:**
-- 
-
-**Problems encountered:**
-- 
-
-**Next tasks:**
-- 
+## Mẫu nhật ký bổ sung
+Ngày: … | Thành viên: …
+- Công việc đã làm: …
+- File thay đổi: …
+- Kết quả thực tế: …
+- Vấn đề và bước tiếp theo: …

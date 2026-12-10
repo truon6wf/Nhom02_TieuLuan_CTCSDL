@@ -17,3 +17,7 @@ data/raw/games.csv
 
 # Temporary files
 *.tmp
+
+# Dữ liệu trung gian được tạo bằng notebook
+data/interim/*.parquet
+data/interim/*_preview.csv
