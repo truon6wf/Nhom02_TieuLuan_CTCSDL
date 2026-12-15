@@ -69,6 +69,53 @@
 - Thảo luận và thống nhất lại phương án thu thập nguồn dữ liệu thứ hai.
 - Chưa triển khai API, ghép dữ liệu (Merge) và Machine Learning trong giai đoạn này.
 
+## 15/12/2026 – Thu thập và tích hợp nguồn dữ liệu thứ hai
+
+**Thành viên thực hiện:** [Họ và tên]
+
+### Công việc thực hiện
+
+- Khôi phục workspace từ GitHub trên laptop.
+- Thiết lập và kiểm tra môi trường Python.
+- Khôi phục bộ mẫu 2.000 game đã xử lý.
+- Tìm hiểu Steam Web API và phương thức GetNumberOfCurrentPlayers.
+- Xây dựng hàm Python thu thập dữ liệu theo AppID.
+- Thử nghiệm API trên 20 game.
+- Thu thập dữ liệu API và lưu kết quả trong quá trình thực hiện.
+- Kiểm tra tỷ lệ thành công, dữ liệu thiếu và trạng thái phản hồi.
+- Tích hợp hai nguồn dữ liệu bằng phương pháp Left Join theo AppID.
+- Kiểm định và xuất bộ dữ liệu tích hợp.
+
+### Kết quả thực tế
+
+- Quy mô mẫu nguồn thứ nhất: 2.000 game.
+- Số game thử nghiệm API: [Điền kết quả].
+- Số game thử nghiệm thành công: [Điền kết quả].
+- Số AppID đã thu thập: [Điền kết quả].
+- Tỷ lệ thu thập thành công: [Điền kết quả].
+- Số game thiếu dữ liệu API: [Điền kết quả].
+- Kích thước dữ liệu sau khi ghép: [Điền kết quả].
+- AppID trùng sau khi ghép: [Điền kết quả].
+
+### Tệp bàn giao
+
+- notebooks/02_thu_thap_api.ipynb
+- data/raw/steam_api.csv
+- data/processed/steam_merged.csv
+- data/processed/steam_merged.parquet
+
+### Công việc tiếp theo
+
+- Bàn giao dữ liệu cho các thành viên còn lại.
+- Kiểm tra và làm sạch dữ liệu sau khi tích hợp.
+- Phân tích khám phá dữ liệu (EDA).
+- Trực quan hóa dữ liệu.
+- Xây dựng và đánh giá mô hình Machine Learning.
+
+### Hạn chế
+
+Dữ liệu current_players phản ánh số người đang chơi tại từng thời điểm thu thập, không đại diện cho tổng số người sở hữu hoặc doanh thu của trò chơi.
+
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
 - Công việc đã làm: …
