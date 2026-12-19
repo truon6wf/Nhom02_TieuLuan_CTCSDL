@@ -1,10 +1,31 @@
-NHÓM 02 - TIỂU LUẬN CTCSDL
+NHÓM 02 - TIỂU LUẬN CẤU TRÚC VÀ CƠ SỞ DỮ LIỆU
 
-Dataset: Steam Games 2026
-Nguồn: Kaggle - FronkonGames
+Tên dataset: Steam Games Dataset
+Tác giả: FronkonGames
+Nền tảng: Hugging Face
 
-Link Google Drive chứa dữ liệu gốc:
+Nguồn dữ liệu:
+https://huggingface.co/datasets/FronkonGames/steam-games-dataset
+
+Đường dẫn tải CSV:
+https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/main/games.csv
+
+Link Google Drive lưu trữ dữ liệu gốc của nhóm:
 https://drive.google.com/drive/folders/1sQGsFm81FyQ271tKFFqES-twmgjpFf3E?usp=sharing
 
-Dữ liệu được sử dụng để lọc 2.000 trò chơi
-phát hành từ năm 2021 đến năm 2025.
+Thông tin dữ liệu:
+- Tên tệp: games.csv
+- Số dòng: 154.221
+- Số cột: 46
+- Vị trí lưu trữ trong project: data/raw/games.csv
+
+Phạm vi nghiên cứu:
+- Game phát hành từ năm 2021 đến năm 2025.
+- 5 nhóm thể loại: Action, Adventure, RPG, Strategy, Simulation.
+- Quy mô mẫu: 2.000 trò chơi, 400 trò chơi mỗi nhóm.
+
+Lưu ý:
+- Sử dụng bản dữ liệu gốc được lưu trên Google Drive của nhóm
+  để đảm bảo tính nhất quán và khả năng tái lập kết quả.
+- Dataset trên Hugging Face có thể được cập nhật theo thời gian.
+- Không chỉnh sửa trực tiếp dữ liệu gốc.
