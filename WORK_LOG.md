@@ -116,6 +116,18 @@
 
 Dữ liệu current_players phản ánh số người đang chơi tại từng thời điểm thu thập, không đại diện cho tổng số người sở hữu hoặc doanh thu của trò chơi.
 
+## 19/12/2026 – Phân tích khám phá và trực quan hóa dữ liệu Steam
+
+Ngày: 19/12/2026 | Thành viên: Nguyễn Tất Lợi
+
+- Công việc đã làm: Kiểm tra 2.000 AppID duy nhất (400 game mỗi thể loại), so sánh các thể loại và phân tích mối liên hệ giữa lượt đánh giá, số người đang chơi và tỷ lệ đánh giá tích cực cho RQ1–RQ3.
+- File thay đổi: [notebooks/04_truc_quan.ipynb](notebooks/04_truc_quan.ipynb).
+- Kết quả thực tế theo notebook:
+  - RQ1: Action và Adventure có trung vị lượt đánh giá cao nhất (5). Simulation và Strategy có tỷ lệ game có người đang chơi cao nhất (21,8%).
+  - RQ2: Lượt đánh giá và số người đang chơi có tương quan Spearman ρ = 0,23 trên toàn mẫu. Trong nhóm nhiều đánh giá, 56,5% game không có người chơi tại thời điểm đo.
+  - RQ3: Tương quan giữa tỷ lệ đánh giá tích cực và tổng lượt đánh giá rất yếu (|ρ| < 0,1) ở cả hai ngưỡng tối thiểu 10 và 50 lượt đánh giá.
+- Vấn đề và bước tiếp theo: Đối chiếu 747 game có tổng lượt đánh giá bằng 0 với dữ liệu nguồn trước khi làm sạch. Trong số này, 85 game có lượt đề xuất và 140 game có người đang chơi. Số người chơi chỉ phản ánh thời điểm thu thập ngày 15/12/2026.
+
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
 - Công việc đã làm: …
