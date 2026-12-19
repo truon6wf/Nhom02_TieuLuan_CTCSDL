@@ -131,32 +131,67 @@ Ngày: 19/12/2026 | Thành viên: Nguyễn Tất Lợi
   - RQ3: Tương quan giữa tỷ lệ đánh giá tích cực và tổng lượt đánh giá rất yếu (|ρ| < 0,1) ở cả hai ngưỡng tối thiểu 10 và 50 lượt đánh giá.
 - Vấn đề và bước tiếp theo: Đối chiếu 747 game có tổng lượt đánh giá bằng 0 với dữ liệu nguồn trước khi làm sạch. Trong số này, 85 game có lượt đề xuất và 140 game có người đang chơi. Số người chơi chỉ phản ánh thời điểm thu thập ngày 15/12/2026.
 
-## 20/12/2026 – Cập nhật thông tin nguồn và kiểm tra 747 game có tổng lượt đánh giá bằng 0
+## 20/12/2026 – Hoàn thiện dữ liệu và kiểm tra trước khi bàn giao cho EDA và ML
 
 Thành viên thực hiện: Nguyễn Nhật Trường
 
-### Công việc thực hiện
+Bảng bàn giao [steam_analysis.csv](data/processed/steam_analysis.csv) có 2.000 AppID duy nhất, 400 game mỗi nhóm và 41 cột. Nhóm giữ nguyên 40 cột của `steam_merged.csv`, bổ sung `review_status` và sử dụng lại dữ liệu Steam API đã thu ngày 15/12/2026.
 
-- Cập nhật `data-url.txt` để thống nhất với README về nguồn Steam Games Dataset của FronkonGames trên Hugging Face và ghi rõ đường dẫn đến bản dữ liệu nhóm lưu trên Google Drive.
-- Đối chiếu `Positive` và `Negative` của 2.000 AppID với bảng khảo sát `df_raw.parquet`. Các giá trị khớp với dữ liệu trước khi ghép API.
-- Bổ sung hàm `classify_reviews()` tại mục 7 của `notebooks/02_thu_thap_api.ipynb` để tạo biến `review_status`.
-- Giữ nguyên dữ liệu API ngày 15/12/2026 và 40 cột của `steam_merged.csv`. Xuất riêng `data/processed/steam_analysis.csv` gồm 2.000 AppID duy nhất và 41 cột.
+### 1. Cập nhật nguồn và kiểm tra quy trình lọc
 
-### Kết quả kiểm tra
+- Cập nhật [data-url.txt](data-url.txt) và [README.md](README.md) để thống nhất nguồn Steam Games Dataset của FronkonGames trên Hugging Face, đường dẫn Google Drive của nhóm, cách chạy notebook và tệp đầu vào cho EDA, ML.
+- Cập nhật notebook 00 để phân biệt mẫu trước khi ghép API với bảng phân tích cuối. Bổ sung mục 9 trong [notebook 01](notebooks/01_thu_thap.ipynb) để tính số dòng giảm theo thứ tự lọc và đối chiếu tập AppID với `eligible_games.parquet`.
 
-Trong 2.000 game, có 747 game (37,35%) có tổng lượt đánh giá bằng 0. Nhóm phân loại như sau.
+| Bước | Trước | Sau | Số dòng giảm |
+|---|---:|---:|---:|
+| Chuyển đổi và kiểm tra ngày phát hành | 154.221 | 154.221 | 0 |
+| Giữ game phát hành năm 2021–2025 | 154.221 | 82.878 | 71.343 |
+| Loại tên khớp Playtest hoặc Demo | 82.878 | 74.804 | 8.074 |
+| Giữ game thuộc ít nhất một trong năm thể loại mục tiêu | 74.804 | 62.135 | 12.669 |
+| Loại dòng thiếu AppID hoặc tên và loại AppID trùng | 62.135 | 62.135 | 0 |
+| Lấy mẫu theo hạn ngạch với seed 42 | 62.135 | 2.000 | 60.135 |
 
-| Trạng thái | Cách xác định | Số game |
-|---|---|---:|
-| `recorded` | Tổng lượt đánh giá lớn hơn 0 | 1.253 |
-| `zero_unverified` | Tổng bằng 0 và chưa đủ dấu hiệu để xếp vào nhóm nghi thiếu dữ liệu | 442 |
-| `suspected_missing` | Tổng bằng 0, khoảng owners là 0–0, thiếu Tags và cả 5 chỉ số kiểm tra đều bằng 0 | 305 |
+Ở bước cuối, 60.135 game đủ điều kiện nhưng nằm ngoài mẫu. Các dòng này không được tính là lỗi dữ liệu. Chi tiết trong [cleaning_log.csv](outputs/data_checks/cleaning_log.csv).
 
-Năm chỉ số kiểm tra gồm `Peak CCU`, `Average playtime forever`, `Median playtime forever`, `Discount` và `User score`. Các dấu hiệu này trùng với giá trị mặc định trong [mã thu thập của FronkonGames](https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/SteamGamesScraper.py#L385-L418). Chưa đủ căn cứ để kết luận cả 305 game đều thiếu dữ liệu.
+### 2. Kiểm tra 747 game có tổng lượt đánh giá bằng 0
 
-### Công việc tiếp theo
+Đối chiếu theo AppID cho thấy `Positive` và `Negative` của cả 2.000 game khớp với `df_raw.parquet`. Trong 747 game có tổng bằng 0 (37,35% mẫu), 740 game thiếu Tags, 85 game có Recommendations lớn hơn 0 và 140 game có người chơi tại thời điểm đo. Các nhóm này có thể trùng nhau.
 
-- Bàn giao bảng mới cho các thành viên phụ trách EDA và Machine Learning để kiểm tra mức độ thay đổi của kết quả theo cách xử lý các game có tổng lượt đánh giá bằng 0.
+Tại mục 7 của [notebook 02](notebooks/02_thu_thap_api.ipynb), dùng hàm `classify_reviews()` để tạo biến `review_status`.
+
+| Trạng thái | Tiêu chí | Số game | Tỷ lệ toàn mẫu |
+|---|---|---:|---:|
+| `recorded` | Tổng lượt đánh giá lớn hơn 0 | 1.253 | 62,65% |
+| `zero_unverified` | Tổng bằng 0 và chưa đủ dấu hiệu để xếp vào nhóm nghi thiếu | 442 | 22,10% |
+| `suspected_missing` | Tổng bằng 0, owners là 0–0, thiếu Tags và cả năm chỉ số kiểm tra đều bằng 0 | 305 | 15,25% |
+
+Năm chỉ số gồm `Peak CCU`, `Average playtime forever`, `Median playtime forever`, `Discount` và `User score`. Tổ hợp này trùng với các giá trị mặc định trong [mã thu thập của FronkonGames](https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/SteamGamesScraper.py#L385-L418). Chưa đủ căn cứ để xác định nguyên nhân của từng game. Giữ đủ 747 dòng và để trống `positive_rate` vì mẫu số bằng 0. Xem [phân bố trạng thái theo nhóm](outputs/data_checks/reviews_by_genre.csv).
+
+### 3. Kiểm tra ngoại lai
+
+Bổ sung mục 8 trong notebook 02. Hàm `iqr_summary()` đếm các giá trị nằm ngoài khoảng từ Q1 − 1,5 × IQR đến Q3 + 1,5 × IQR, với IQR = Q3 − Q1.
+
+| Biến | Q1 | Q3 | Ngưỡng trên | Số giá trị ngoài khoảng |
+|---|---:|---:|---:|---:|
+| Price | 0,99 | 7,49 | 17,24 | 113 |
+| total_reviews | 0 | 30 | 75 | 331 |
+| current_players | 0 | 0 | 0 | 373 |
+| Average playtime forever | 0 | 0 | 0 | 313 |
+| Median playtime forever | 0 | 0 | 0 | 313 |
+
+Không ghi nhận giá trị âm ở các biến trên. Với `current_players`, IQR bằng 0 nên cả 373 game có người chơi đều vượt ngưỡng trên. Loại các dòng này sẽ khiến mẫu chỉ còn game có 0 người chơi. Nhóm giữ nguyên các quan sát, không cắt ngọn hoặc thay bằng trung bình. Khi phân tích, ưu tiên trung vị, IQR và tỷ lệ có người chơi. Số lượng được đếm riêng theo cột nên không cộng các dòng để suy ra số game ngoại lai. Xem [outlier_summary.csv](outputs/data_checks/outlier_summary.csv).
+
+### 4. Tách hàm và kiểm tra khả năng chạy lại
+
+- Tập trung bốn hàm vào [utils.py](utils.py), bổ sung docstring và nhập hàm vào notebook tương ứng. Notebook 01 sử dụng `extract_target_genres()`. Notebook 02 sử dụng `fetch_current_players()`, `classify_reviews()` và `iqr_summary()`.
+- Chạy kiểm tra các notebook 00–02 theo thứ tự ô với kernel IPython mới cho từng notebook trên bản sao dự án. Giữ `REBUILD=False`, `COLLECT_API=False` và `EXPORT_UPDATE=False`. Không gọi lại API. Cả 8 tệp có sẵn trong thư mục data giữ nguyên nội dung sau lần kiểm tra.
+- Kiểm tra mẫu 2.000 × 35, bảng API 2.000 × 5, bảng ghép 2.000 × 40 và bảng phân tích 2.000 × 41. Đối chiếu bảng ghép theo AppID và kiểm tra đủ 2.000 phản hồi thành công.
+- Đã đưa 9 tệp cập nhật lên nhánh main trong [commit 6c73e00](https://github.com/truon6wf/Nhom02_TieuLuan_CTCSDL/commit/6c73e00). Cả ba notebook đã lưu kết quả chạy và không có ô báo lỗi trong bản đã đẩy. Phạm vi kiểm thử được ghi trong [biên bản kiểm tra dữ liệu](docs/kiem_tra_data.md).
+
+### 5. Việc tiếp theo khi bàn giao
+
+- EDA và ML chuyển sang đọc `data/processed/steam_analysis.csv`. So sánh kết quả theo phạm vi mẫu phù hợp và ghi rõ số quan sát sử dụng. Không dùng `review_status` làm đầu vào dự đoán nhãn tạo từ `total_reviews`.
+- Mỗi thành viên tiếp nhận bổ sung các hàm mình phụ trách vào `utils.py`, chạy Restart & Run All trên máy của mình và ghi kết quả vào nhật ký. Việc kiểm thử trên máy thành viên khác và cập nhật kết quả EDA, ML theo bảng mới vẫn chờ xác nhận.
 
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
