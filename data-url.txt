@@ -1,0 +1,10 @@
+NHÓM 02 - TIỂU LUẬN CTCSDL
+
+Dataset: Steam Games 2026
+Nguồn: Kaggle - FronkonGames
+
+Link Google Drive chứa dữ liệu gốc:
+https://drive.google.com/drive/folders/1sQGsFm81FyQ271tKFFqES-twmgjpFf3E?usp=sharing
+
+Dữ liệu được sử dụng để lọc 2.000 trò chơi
+phát hành từ năm 2021 đến năm 2025.
