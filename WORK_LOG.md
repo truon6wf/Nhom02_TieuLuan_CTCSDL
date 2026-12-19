@@ -1,13 +1,16 @@
 # Nhật ký làm việc – Nhóm 2
 
 ## 08/12/2026 – Khởi tạo và khảo sát dữ liệu
+
+Thành viên thực hiện: Nguyễn Nhật Trường
+
 - Tạo project PyCharm, thiết lập Git, GitHub và môi trường Python.
 - Tải CSV, tạo notebook 01, khảo sát tên cột, kiểu dữ liệu, giá trị thiếu và AppID trùng.
 - Ghi nhận 46 cột gốc; không có AppID trùng hoặc thiếu theo kết quả khảo sát.
 
 ## 10/12/2026 – Hoàn thiện xử lý và lấy mẫu dữ liệu nguồn thứ nhất
 
-**Thành viên thực hiện:** [Họ và tên]
+Thành viên thực hiện: Nguyễn Nhật Trường
 
 ### 1. Công việc thực hiện
 
@@ -71,7 +74,7 @@
 
 ## 15/12/2026 – Thu thập và tích hợp nguồn dữ liệu thứ hai
 
-**Thành viên thực hiện:** [Họ và tên]
+Thành viên thực hiện: Nguyễn Nhật Trường
 
 ### Công việc thực hiện
 
@@ -89,13 +92,13 @@
 ### Kết quả thực tế
 
 - Quy mô mẫu nguồn thứ nhất: 2.000 game.
-- Số game thử nghiệm API: [Điền kết quả].
-- Số game thử nghiệm thành công: [Điền kết quả].
-- Số AppID đã thu thập: [Điền kết quả].
-- Tỷ lệ thu thập thành công: [Điền kết quả].
-- Số game thiếu dữ liệu API: [Điền kết quả].
-- Kích thước dữ liệu sau khi ghép: [Điền kết quả].
-- AppID trùng sau khi ghép: [Điền kết quả].
+- Số game thử nghiệm API: 20 game.
+- Số game thử nghiệm thành công: 20/20 game (100%).
+- Số AppID đã thu thập: 2.000 AppID duy nhất.
+- Tỷ lệ thu thập thành công: 2.000/2.000 (100%).
+- Số game thiếu dữ liệu API: 0 game.
+- Kích thước dữ liệu sau khi ghép: 2.000 dòng × 40 cột.
+- AppID trùng sau khi ghép: 0.
 
 ### Tệp bàn giao
 
@@ -127,6 +130,33 @@ Ngày: 19/12/2026 | Thành viên: Nguyễn Tất Lợi
   - RQ2: Lượt đánh giá và số người đang chơi có tương quan Spearman ρ = 0,23 trên toàn mẫu. Trong nhóm nhiều đánh giá, 56,5% game không có người chơi tại thời điểm đo.
   - RQ3: Tương quan giữa tỷ lệ đánh giá tích cực và tổng lượt đánh giá rất yếu (|ρ| < 0,1) ở cả hai ngưỡng tối thiểu 10 và 50 lượt đánh giá.
 - Vấn đề và bước tiếp theo: Đối chiếu 747 game có tổng lượt đánh giá bằng 0 với dữ liệu nguồn trước khi làm sạch. Trong số này, 85 game có lượt đề xuất và 140 game có người đang chơi. Số người chơi chỉ phản ánh thời điểm thu thập ngày 15/12/2026.
+
+## 20/12/2026 – Cập nhật thông tin nguồn và kiểm tra 747 game có tổng lượt đánh giá bằng 0
+
+Thành viên thực hiện: Nguyễn Nhật Trường
+
+### Công việc thực hiện
+
+- Cập nhật `data-url.txt` để thống nhất với README về nguồn Steam Games Dataset của FronkonGames trên Hugging Face và ghi rõ đường dẫn đến bản dữ liệu nhóm lưu trên Google Drive.
+- Đối chiếu `Positive` và `Negative` của 2.000 AppID với bảng khảo sát `df_raw.parquet`. Các giá trị khớp với dữ liệu trước khi ghép API.
+- Bổ sung hàm `classify_reviews()` tại mục 7 của `notebooks/02_thu_thap_api.ipynb` để tạo biến `review_status`.
+- Giữ nguyên dữ liệu API ngày 15/12/2026 và 40 cột của `steam_merged.csv`. Xuất riêng `data/processed/steam_analysis.csv` gồm 2.000 AppID duy nhất và 41 cột.
+
+### Kết quả kiểm tra
+
+Trong 2.000 game, có 747 game (37,35%) có tổng lượt đánh giá bằng 0. Nhóm phân loại như sau.
+
+| Trạng thái | Cách xác định | Số game |
+|---|---|---:|
+| `recorded` | Tổng lượt đánh giá lớn hơn 0 | 1.253 |
+| `zero_unverified` | Tổng bằng 0 và chưa đủ dấu hiệu để xếp vào nhóm nghi thiếu dữ liệu | 442 |
+| `suspected_missing` | Tổng bằng 0, khoảng owners là 0–0, thiếu Tags và cả 5 chỉ số kiểm tra đều bằng 0 | 305 |
+
+Năm chỉ số kiểm tra gồm `Peak CCU`, `Average playtime forever`, `Median playtime forever`, `Discount` và `User score`. Các dấu hiệu này trùng với giá trị mặc định trong [mã thu thập của FronkonGames](https://github.com/FronkonGames/Steam-Games-Scraper/blob/main/SteamGamesScraper.py#L385-L418). Chưa đủ căn cứ để kết luận cả 305 game đều thiếu dữ liệu.
+
+### Công việc tiếp theo
+
+- Bàn giao bảng mới cho các thành viên phụ trách EDA và Machine Learning để kiểm tra mức độ thay đổi của kết quả theo cách xử lý các game có tổng lượt đánh giá bằng 0.
 
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
