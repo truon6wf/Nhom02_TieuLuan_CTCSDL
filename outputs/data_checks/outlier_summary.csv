@@ -1,0 +1,6 @@
+﻿variable,n,Q1,median,Q3,IQR,lower,upper,outside,max
+Price,2000,0.99,3.19,7.49,6.5,-8.76,17.24,113,199.99
+total_reviews,2000,0.0,4.0,30.0,30.0,-45.0,75.0,331,250334.0
+current_players,2000,0.0,0.0,0.0,0.0,0.0,0.0,373,18790.0
+Average playtime forever,2000,0.0,0.0,0.0,0.0,0.0,0.0,313,158764.0
+Median playtime forever,2000,0.0,0.0,0.0,0.0,0.0,0.0,313,158778.0
