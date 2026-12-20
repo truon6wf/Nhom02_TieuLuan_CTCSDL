@@ -240,6 +240,20 @@ Ngày: 20/12/2026 | Thành viên: Nguyễn Hồng Quân
 
 Chạy lại trong PyCharm trên Windows và trên máy thành viên khác. Đối chiếu bản CSV gốc 46 cột của nhóm trước khi đóng gói nộp. Chưa kiểm thử nhánh thu thập trực tuyến mới.
 
+## 20/12/2026 – Kiểm tra lại RQ1–RQ3 và cập nhật Chương 4
+
+Ngày: 20/12/2026 | Thành viên: Nguyễn Tất Lợi
+
+- Công việc đã làm: Chạy lại 19 ô mã theo thứ tự trong một phiên IPython mới. Đọc `data/processed/steam_analysis.csv` (2.000 dòng, 41 cột), giữ nguyên dữ liệu và không gọi lại API. Đối chiếu 1.253 game có đánh giá, 442 game chưa xác minh và 305 game nghi thiếu. Giữ 1.627 lần đo có 0 người chơi.
+- Tệp liên quan: [notebook 03](03_eda_truc_quan.ipynb), [utils.py](utils.py), [bảng và hình](outputs/eda/). Thêm bảng độ nhạy theo thể loại và đổi nhãn bốn nhóm theo số người chơi. Cập nhật Chương 4, phần phân công và khai báo AI.
+- Kết quả thực tế:
+  - RQ1: Action và Adventure có trung vị 5 lượt trên toàn mẫu. Sau khi bỏ 305 game nghi thiếu, hai nhóm này và Simulation cùng có 8 lượt. Trong 1.253 game có đánh giá, Simulation dẫn đầu với 24 lượt. Có 403/577 game phát hành năm 2025 ghi nhận 0 lượt.
+  - RQ2: Spearman lần lượt bằng 0,231, 0,315 và 0,584 trên 2.000, 1.695 và 1.253 game. Có 279/494 game trên 30 lượt đánh giá ghi nhận 0 người chơi lúc đo. Trong 158 game có người chơi và tối đa 30 lượt, 140 game ghi nhận 0 lượt.
+  - RQ3: Với 788 game có ít nhất 10 đánh giá, hệ số với lượt đánh giá bằng 0,016 (p = 0,656) và với số người chơi bằng 0,075 (p = 0,035). Mối liên hệ đều rất yếu.
+- Vấn đề và bước tiếp theo: Chưa xác minh được nguyên nhân của từng giá trị 0 lượt đánh giá. Một lần đo không cho biết xu hướng. Khi ghép báo cáo, giữ ngưỡng mô tả trên 30 lượt ở Chương 4 và ngưỡng huấn luyện trên 29 lượt ở Chương 5.
+
+- Bản chạy ngày 20/12 lưu 7 hình và HTML ngoại tuyến trong gói bàn giao. Các tệp PNG và HTML trên GitHub vẫn là bản trước. Chạy lại notebook 03 để tạo lại.
+
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
 - Công việc đã làm: …
