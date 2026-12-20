@@ -77,3 +77,49 @@ def iqr_summary(series):
     return {"n": len(x), "Q1": q1, "median": x.median(), "Q3": q3,
             "IQR": iqr, "lower": low, "upper": high,
             "outside": int(((x < low) | (x > high)).sum()), "max": x.max()}
+def evaluate_classifier(models, X_train, y_train, X_test, y_test):
+    """Nguyễn Hồng Quân – Huấn luyện các mô hình trên train, đánh giá trên test."""
+    rows, preds = [], {}
+    for name, model in models.items():
+        model.fit(X_train, y_train)
+        pred = model.predict(X_test)
+        proba = model.predict_proba(X_test)[:, 1]
+        preds[name] = pred
+        rows.append({
+            "Model": name,
+            "Accuracy": accuracy_score(y_test, pred),
+            "Precision": precision_score(y_test, pred, zero_division=0),
+            "Recall": recall_score(y_test, pred, zero_division=0),
+            "F1": f1_score(y_test, pred, zero_division=0),
+            "ROC_AUC": roc_auc_score(y_test, proba),
+        })
+    return pd.DataFrame(rows).round(3), preds, models
+
+
+def prepare_and_cluster(data, variables, tag, out, random_state=42):
+    """Nguyễn Hồng Quân – Log1p, chuẩn hóa, chạy K-Means và Ward với k từ 2 đến 6."""
+    z = data[variables].copy()
+    for col in variables:
+        if col != "positive_rate":
+            z[col] = np.log1p(z[col])
+    z = StandardScaler().fit_transform(z)
+
+    rows = []
+    for k in range(2, 7):
+        candidates = [
+            ("KMeans", KMeans(k, n_init=20, random_state=random_state)),
+            ("Ward", AgglomerativeClustering(k, linkage="ward")),
+        ]
+        for name, algo in candidates:
+            labels = algo.fit_predict(z)
+            rows.append({
+                "algo": name, "k": k,
+                "silhouette": round(silhouette_score(z, labels), 3),
+                "sizes": np.bincount(labels).tolist(),
+            })
+    result = pd.DataFrame(rows)
+    print(f"\nSilhouette - {tag} (n = {len(data)}):")
+    print(result.to_string(index=False))
+    result.to_csv(out / f"rq5_silhouette_{tag}.csv", index=False)
+    return z, result
+
