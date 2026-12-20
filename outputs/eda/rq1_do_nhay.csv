@@ -1,0 +1,16 @@
+﻿Mẫu,Thể loại,size,median
+Toàn mẫu,Action,400,5.0
+Toàn mẫu,Adventure,400,5.0
+Toàn mẫu,RPG,400,2.0
+Toàn mẫu,Strategy,400,3.0
+Toàn mẫu,Simulation,400,3.0
+Bỏ nhóm nghi thiếu,Action,349,8.0
+Bỏ nhóm nghi thiếu,Adventure,351,8.0
+Bỏ nhóm nghi thiếu,RPG,327,7.0
+Bỏ nhóm nghi thiếu,Strategy,331,7.0
+Bỏ nhóm nghi thiếu,Simulation,337,8.0
+Có ghi nhận đánh giá,Action,271,15.0
+Có ghi nhận đánh giá,Adventure,265,18.0
+Có ghi nhận đánh giá,RPG,235,19.0
+Có ghi nhận đánh giá,Strategy,249,16.0
+Có ghi nhận đánh giá,Simulation,233,24.0
