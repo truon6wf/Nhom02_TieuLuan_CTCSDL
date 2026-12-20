@@ -132,14 +132,14 @@ def prepare_and_cluster(data, variables, tag, out, random_state=42):
 from scipy.stats import spearmanr
 GENRE_ORDER = ["Action","Adventure","RPG","Strategy","Simulation"]
 
-def tom_tat_theo_nhom(data, cot):
+def tom_tat_theo_nhom(data, cot, thu_tu=GENRE_ORDER):
     """Nguyễn Tất Lợi – Tóm tắt cột số `cot` theo từng sample_genre: số game, Q1, median, Q3, IQR."""
     bang = data.groupby("sample_genre")[cot].describe()       # describe() cho count, mean, 25%, 50%, 75%...
     bang = bang[["count", "25%", "50%", "75%"]]                # chỉ giữ 4 cột cần dùng
     bang.columns = ["so_game", "Q1", "median", "Q3"]           # đổi tên cột cho dễ đọc
     bang["IQR"] = bang["Q3"] - bang["Q1"]                      # khoảng tứ phân vị
     bang["so_game"] = bang["so_game"].astype(int)              # số game là số nguyên
-    return bang.reindex(GENRE_ORDER).round(1)                  # sắp đúng thứ tự thể loại, làm tròn 1 số
+    return bang.reindex(thu_tu).round(1)                  # sắp đúng thứ tự thể loại, làm tròn 1 số
 
 
 def tinh_spearman(data, cot_x, cot_y):
