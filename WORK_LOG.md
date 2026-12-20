@@ -212,6 +212,29 @@ Nguyễn Nhật Trường phụ trách tích hợp và chuẩn bị dữ liệu.
 - Spearman của RQ2 lần lượt là 0,231, 0,315 và 0,584 cho mẫu 2.000, 1.695 và 1.253 game. P75 của toàn mẫu là 30, còn P75 dùng cho RQ4 là 29 trên tập huấn luyện.
 - Với cùng phiên bản thư viện tính toán chính, 9 bảng CSV và 6 hình ML khớp lần chạy mã gốc. Random Forest đạt F1 kiểm tra 0,462. K-Means có silhouette 0,479 với hai cụm 1.024 và 229 game.
 - AI hỗ trợ sắp xếp mã, soạn Markdown, kiểm tra độ nhạy, chạy thử và cập nhật tài liệu. Nhóm cần rà soát khi kê khai ở Phụ lục B.
+ 
+- ## 20/12/2026 – Mô hình học máy RQ4–RQ5 và Chương 5
+
+Ngày: 20/12/2026 | Thành viên: Nguyễn Hồng Quân
+
+- Công việc đã làm:
+  - Chuyển mã học máy từ tệp `.py` sang notebook `04_mo_hinh.ipynb`, tách ô theo RQ4 và RQ5. Đọc `data/processed/steam_analysis.csv` (2.000 × 41), kiểm tra khóa AppID và kích thước trước khi chạy.
+  - RQ4: dùng nhãn `high_popularity` với ngưỡng P75 tính trên tập huấn luyện (29 lượt đánh giá), chia 80/20 với `random_state = 42`. So sánh Dummy, Logistic Regression và Random Forest. Chọn mô hình bằng kiểm định chéo 5 lần trên tập huấn luyện, tập kiểm tra chỉ dùng để đánh giá cuối. Không đưa `review_status`, `Positive`, `Negative`, `total_reviews`, `positive_rate` vào biến đầu vào.
+  - RQ4, độ nhạy: loại 305 game `suspected_missing`, giữ nguyên ngưỡng 29, huấn luyện lại và so sánh trên cùng phần kiểm tra còn lại.
+  - RQ5: phân cụm trên 1.253 game đủ 5 biến, dùng `log1p` và `StandardScaler`, so sánh K-Means và Ward với k từ 2 đến 6. Kiểm tra độ nhạy khi bỏ `positive_rate` trên cùng 1.253 game và trên 2.000 game.
+  - Chuyển `evaluate_classifier()` và `prepare_and_cluster()` vào `utils.py`, nhập lại trong notebook và bỏ phần định nghĩa trùng.
+  - Viết bản nháp Chương 5 (Bảng 5.1–5.6, Hình 5.1–5.6), các dòng khai báo AI cho Bảng B.4 và slide thuyết trình phần học máy.
+- File thay đổi: [04_mo_hinh.ipynb](04_mo_hinh.ipynb), [utils.py](utils.py), thư mục [outputs/ml/](outputs/ml/) (bảng CSV và hình PNG), Chương 5 trong tiểu luận.
+- Kết quả thực tế theo notebook:
+  - RQ4: train 1.600 game (397 nhãn cao), test 400 game (106 nhãn cao). Random Forest có F1 kiểm định chéo 0,465; trên test đạt F1 0,462, precision 0,374, recall 0,604, ROC-AUC 0,716. Dummy có F1 0,284 và Logistic Regression có F1 0,440. Precision còn hạn chế nên mô hình chỉ phù hợp để sàng lọc.
+  - RQ4, độ nhạy: trên cùng phần kiểm tra còn lại (342 game), F1 của Random Forest đổi từ 0,469 xuống 0,462 sau khi loại nhóm nghi thiếu khỏi tập huấn luyện. Đây là chênh lệch trên một cách chia mẫu.
+  - RQ5: K-Means với k = 2 cho silhouette cao nhất (0,479), hai cụm gồm 1.024 và 229 game. Cụm lớn có trung vị 12 đánh giá và 0 người chơi, cụm nhỏ có trung vị 546 đánh giá và 3 người chơi. Với k = 4, silhouette là 0,357 nên không xem k = 4 là tối ưu theo silhouette. Khi bỏ `positive_rate`, k = 2 vẫn cao nhất (0,570 trên 1.253 game, 0,573 trên 2.000 game).
+- Vấn đề và bước tiếp theo:
+  - Kết quả Random Forest có thể thay đổi nhẹ theo phiên bản thư viện. Một lần chạy thử trên môi trường khác cho F1 kiểm tra 0,445 thay vì 0,462, nên phải ghi số theo lần chạy trên máy của mình vào Chương 5.
+  - RQ5 chỉ mô tả 1.253 game đã có đánh giá. 747 game chưa có `positive_rate` không được điền 0.
+  - Cần chạy Restart & Run All trong PyCharm trên máy cá nhân, đối chiếu lại các bảng trong Chương 5 và đồng bộ với Chương 4 của Lợi (P75 = 30 ở toàn mẫu, P75 = 29 ở tập huấn luyện RQ4).
+  - Có AI hỗ trợ viết mã, soạn Chương 5, slide và nhật ký này. Cần tự rà soát và khai báo ở Phụ lục B (Bảng B.4).
+
 
 ### Còn cần xác nhận
 
