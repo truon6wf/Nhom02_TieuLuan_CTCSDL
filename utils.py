@@ -1,10 +1,14 @@
-"""Hàm thu thập và kiểm tra dữ liệu Steam của Nhóm 02."""
+"""Hàm thu thập, kiểm tra dữ liệu và mô hình học máy Steam của Nhóm 02."""
 from datetime import datetime, timezone
+import numpy as np
 import pandas as pd
 import requests
+from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.metrics import (accuracy_score, f1_score, precision_score,
+                             recall_score, roc_auc_score, silhouette_score)
+from sklearn.preprocessing import StandardScaler
 
 API_URL = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"
-
 
 def extract_target_genres(value, genres):
     """Nguyễn Nhật Trường – Lấy các thể loại mục tiêu theo thứ tự đã chọn."""
