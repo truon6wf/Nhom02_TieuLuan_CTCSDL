@@ -127,3 +127,25 @@ def prepare_and_cluster(data, variables, tag, out, random_state=42):
     result.to_csv(out / f"rq5_silhouette_{tag}.csv", index=False)
     return z, result
 
+
+
+from scipy.stats import spearmanr
+GENRE_ORDER = ["Action","Adventure","RPG","Strategy","Simulation"]
+
+def tom_tat_theo_nhom(data, cot):
+    """Nguyễn Tất Lợi – Tóm tắt cột số `cot` theo từng sample_genre: số game, Q1, median, Q3, IQR."""
+    bang = data.groupby("sample_genre")[cot].describe()       # describe() cho count, mean, 25%, 50%, 75%...
+    bang = bang[["count", "25%", "50%", "75%"]]                # chỉ giữ 4 cột cần dùng
+    bang.columns = ["so_game", "Q1", "median", "Q3"]           # đổi tên cột cho dễ đọc
+    bang["IQR"] = bang["Q3"] - bang["Q1"]                      # khoảng tứ phân vị
+    bang["so_game"] = bang["so_game"].astype(int)              # số game là số nguyên
+    return bang.reindex(GENRE_ORDER).round(1)                  # sắp đúng thứ tự thể loại, làm tròn 1 số
+
+
+def tinh_spearman(data, cot_x, cot_y):
+    """Nguyễn Tất Lợi – Tính tương quan Spearman giữa 2 cột, bỏ các dòng bị trống. Trả về dict."""
+    sach = data[[cot_x, cot_y]].dropna()                       # dropna(): bỏ dòng có giá trị trống
+    rho, p = spearmanr(sach[cot_x], sach[cot_y])
+    return {"rho": round(float(rho), 3), "p_value": float(p), "n": len(sach)}
+
+

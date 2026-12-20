@@ -193,6 +193,30 @@ Không ghi nhận giá trị âm ở các biến trên. Với `current_players`,
 - EDA và ML chuyển sang đọc `data/processed/steam_analysis.csv`. So sánh kết quả theo phạm vi mẫu phù hợp và ghi rõ số quan sát sử dụng. Không dùng `review_status` làm đầu vào dự đoán nhãn tạo từ `total_reviews`.
 - Mỗi thành viên tiếp nhận bổ sung các hàm mình phụ trách vào `utils.py`, chạy Restart & Run All trên máy của mình và ghi kết quả vào nhật ký. Việc kiểm thử trên máy thành viên khác và cập nhật kết quả EDA, ML theo bảng mới vẫn chờ xác nhận.
 
+## 20/12/2026 – Tích hợp bốn notebook theo B4 và kiểm tra kết quả
+
+Nguyễn Nhật Trường phụ trách tích hợp và chuẩn bị dữ liệu. Phần EDA kế thừa bài của Nguyễn Tất Lợi, phần mô hình kế thừa bài của Nguyễn Hồng Quân. Bản đối chiếu trước khi sắp xếp là [4bc8f51](https://github.com/truon6wf/Nhom02_TieuLuan_CTCSDL/commit/4bc8f51). Các đường dẫn trong những mục trước phản ánh phiên bản tại thời điểm ghi nhật ký.
+
+### Thay đổi
+
+- Đưa bốn notebook về thư mục gốc. Gộp kiểm tra khởi động vào các bước đọc dữ liệu. Thêm thông tin người phụ trách, mục tiêu, Markdown giải thích từng bước và tóm tắt cuối mỗi notebook.
+- 01 chọn 2.000 AppID từ 62.135 game đủ điều kiện và đối chiếu Steam API. Đặt tên nguồn theo ngày, lưu danh sách mẫu vào data/interim/sample_ids.csv.
+- 02 xử lý khoảng sở hữu, biến phân tích, ghép theo AppID, kiểm tra ngoại lai và phân loại 747 game có tổng đánh giá bằng 0. Hai bản Parquet phụ trong data/processed được bỏ vì luồng mới sử dụng CSV.
+- 03 và 04 cùng đọc steam_analysis.csv. Chuyển hai hàm thống kê của Lợi vào utils.py, nhập lại hai hàm ML của Quân và bỏ phần định nghĩa trùng. Bổ sung so sánh độ nhạy cho RQ2 và lưu biểu đồ HTML dùng ngoại tuyến.
+- Đồng bộ README, data-url.txt, requirements.txt và quy tắc bỏ qua CSV gốc khi dùng Git.
+
+### Kết quả chạy thử có AI hỗ trợ
+
+- Chạy từng notebook với kernel mới trên Linux, Python 3.12. Cả 46 ô mã hoàn thành, lần lượt 6, 10, 18 và 12 ô. Dùng bản trích 19 cột và dữ liệu API đã lưu, không truy vấn lại Steam.
+- Tạo lại hai thư mục interim và processed từ đầu. Ba bảng steam_filtered.csv, steam_merged.csv và steam_analysis.csv khớp từng byte với bản đối chiếu. Bảng cuối có 2.000 dòng, 41 cột, trong đó 1.253 game có đánh giá, 305 nghi thiếu và 442 chưa xác minh.
+- Spearman của RQ2 lần lượt là 0,231, 0,315 và 0,584 cho mẫu 2.000, 1.695 và 1.253 game. P75 của toàn mẫu là 30, còn P75 dùng cho RQ4 là 29 trên tập huấn luyện.
+- Với cùng phiên bản thư viện tính toán chính, 9 bảng CSV và 6 hình ML khớp lần chạy mã gốc. Random Forest đạt F1 kiểm tra 0,462. K-Means có silhouette 0,479 với hai cụm 1.024 và 229 game.
+- AI hỗ trợ sắp xếp mã, soạn Markdown, kiểm tra độ nhạy, chạy thử và cập nhật tài liệu. Nhóm cần rà soát khi kê khai ở Phụ lục B.
+
+### Còn cần xác nhận
+
+Chạy lại trong PyCharm trên Windows và trên máy thành viên khác. Đối chiếu bản CSV gốc 46 cột của nhóm trước khi đóng gói nộp. Chưa kiểm thử nhánh thu thập trực tuyến mới.
+
 ## Mẫu nhật ký bổ sung
 Ngày: … | Thành viên: …
 - Công việc đã làm: …

@@ -17,7 +17,7 @@ Thông tin dữ liệu:
 - Tên tệp: games.csv
 - Số dòng: 154.221
 - Số cột: 46
-- Vị trí lưu trữ trong project: data/raw/games.csv
+- Vị trí lưu trữ trong project: data/raw/games_2026-12-08.csv (tùy chọn, không đưa vào Git)
 
 Phạm vi nghiên cứu:
 - Game phát hành từ năm 2021 đến năm 2025.
@@ -29,3 +29,9 @@ Lưu ý:
   để đảm bảo tính nhất quán và khả năng tái lập kết quả.
 - Dataset trên Hugging Face có thể được cập nhật theo thời gian.
 - Không chỉnh sửa trực tiếp dữ liệu gốc.
+
+Dữ liệu dùng khi chạy ngoại tuyến
+- data/raw/fronkongames_19cot_2026-12-08.parquet giữ 154.221 dòng và 19 cột đã chọn. Ngày theo nhật ký khảo sát.
+- data/raw/steam_api_2026-12-15.csv lưu 2.000 kết quả GetNumberOfCurrentPlayers theo AppID.
+- Tài liệu Valve https://partner.steamgames.com/doc/webapi/ISteamUserStats
+- Bảng dùng cho EDA và ML là data/processed/steam_analysis.csv.

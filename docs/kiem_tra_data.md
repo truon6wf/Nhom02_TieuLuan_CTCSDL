@@ -1,3 +1,5 @@
+> Biên bản lịch sử trước khi chuyển sang B4. Xem [README hiện hành](../README.md) để chạy lại dự án.
+
 # Biên bản kiểm tra dữ liệu ngày 20/12/2026
 
 Bản cập nhật dùng với commit 43d507e4c57102fb998cfdae7153b2206811d3fe của truon6wf/Nhom02_TieuLuan_CTCSDL. Chỉ chép các tệp trong gói vào đúng đường dẫn của bản sao dự án. So sánh các thay đổi cục bộ trước khi thay tệp trùng tên. Không cần chép lại thư mục data.

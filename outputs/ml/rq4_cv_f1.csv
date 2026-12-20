@@ -1,0 +1,4 @@
+Model,CV_F1_mean,CV_F1_std
+Dummy,0.251,0.033
+LogReg,0.426,0.037
+RandomForest,0.465,0.015

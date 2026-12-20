@@ -17,3 +17,7 @@ data/raw/games.csv
 
 # Temporary files
 *.tmp
+# CSV gốc 46 cột và các lần đo ngoài mẫu nghiên cứu
+/data/raw/games_*.csv
+/data/raw/steam_api_new_*.csv
+*.bundle
